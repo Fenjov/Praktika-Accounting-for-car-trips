@@ -1,20 +1,146 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Pracktika.ViewModels"
+        xmlns:views="using:Pracktika.Views"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
         x:Class="Pracktika.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
+        x:CompileBindings="False"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Pracktika">
+        Title="Pracktika"
+        Background="#0B1426"
+        WindowStartupLocation="CenterScreen">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
+    
+    
+    
+    <Window.Styles>
+       
+            <Style Selector="Border.GlassCard">
+                <Setter Property="CornerRadius" Value="20"/>
+                <Setter Property="BorderThickness" Value="1.5"/>
+                <Setter Property="BoxShadow" Value="0 15 40 0 #60000000"/>
+        
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Offset="0" Color="#602A3855" />
+                            <GradientStop Offset="1" Color="#202A3855" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Setter Property="BorderBrush">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Offset="0" Color="#50FFFFFF" />
+                            <GradientStop Offset="0.5" Color="#10FFFFFF" />
+                            <GradientStop Offset="1" Color="#30FFFFFF" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+       
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="#1E2A40"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="BoxShadow" Value="0 4 10 0 #050A14"/>
+        </Style>
+        
 
+        
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+        <Style Selector="Button.MenuBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#A0ABC0"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+        <Style Selector="Button.MenuBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1E2A40"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="60, *" ColumnDefinitions="200, *">
+        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Background="#142036" BorderBrush="#1E2A40" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <TextBlock Grid.Column="0" Text="🚚" FontSize="28" Foreground="White" VerticalAlignment="Center" Margin="20,0"/>
+                <TextBlock Grid.Column="1" Text="Головна" Foreground="White" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0" Spacing="15">
+                    <TextBlock Text="⚙️" FontSize="20" Foreground="White" Cursor="Hand"/>
+                    <TextBlock Text="🚪" FontSize="20" Foreground="#00BFFF" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        
+        
+        
+        <views:SidebarMenu Grid.Row="1" Grid.Column="0"/>
+
+        <Grid Grid.Row="1" Grid.Column="1" Margin="20">
+            
+            <Grid IsVisible="{Binding IsHomeVisible}" ColumnDefinitions="*, 350">
+                <Grid Grid.Column="0" RowDefinitions="Auto, *" Margin="0,0,20,0">
+                    
+                    <Grid Grid.Row="0" ColumnDefinitions="*, *" Margin="0,0,0,20">
+                        <Border Classes="Card" Grid.Column="0" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="Дизель" Foreground="White" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                                <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*, *">
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="OKKO" Foreground="#A0ABC0" Margin="0,5"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="96,45" Foreground="#EF4444" FontSize="18" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="UPG" Foreground="#A0ABC0" Margin="0,5"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="73,89" Foreground="#22C55E" FontSize="18" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="SOKAR" Foreground="#A0ABC0" Margin="0,5"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="87,24" Foreground="#EAB308" FontSize="18" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="Card" Grid.Column="1" Margin="10,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Бензин" Foreground="White" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                                <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*, *">
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="WOG" Foreground="#A0ABC0" Margin="0,5"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="74,49" Foreground="#EAB308" FontSize="18" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Ukrnafta" Foreground="#A0ABC0" Margin="0,5"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="73,89" Foreground="#22C55E" FontSize="18" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="SHELL" Foreground="#A0ABC0" Margin="0,5"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="76,67" Foreground="#EF4444" FontSize="18" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    
+                    <views:RecentTripsPanel Grid.Row="1"/>
+                </Grid>
+
+                <views:AddTripPanel Grid.Column="1"/>
+                
+            </Grid>
+            <views:AddCarPanel IsVisible="{Binding IsAddCarVisible}"/>
+
+            <views:MyCarsPanel IsVisible="{Binding IsMyCarVisible}"/>
+
+            <Grid IsVisible="{Binding IsOtherPageVisible}">
+            <Grid IsVisible="{Binding IsOtherPageVisible}">
+                <Border Classes="Card" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel>
+                        <TextBlock Text="Ви перейшли на сторінку:" Foreground="#A0ABC0" FontSize="20" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding OtherPageTitle}" Foreground="White" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid></Grid>
 </Window>
